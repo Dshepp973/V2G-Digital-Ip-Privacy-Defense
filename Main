@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somewhere Within: The Invenity Cosmic - Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    obsidian: '#0D0518',
+                    'cosmic-purple': '#3A1E6A',
+                    'gold-accent': '#FFD700',
+                    'muted-gold': '#AA8D4E',
+                },
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    title: ['Cinzel', 'serif'],
+                },
+                boxShadow: {
+                    'cosmic-glow': '0 0 15px rgba(255, 215, 0, 0.4), 0 0 30px rgba(58, 30, 106, 0.6)',
+                    'inner-obsidian': 'inset 0 0 10px rgba(0, 0, 0, 0.9)',
+                },
+            }
+        }
+      }
+    </script>
+
+    <style>
+        body {
+            background-color: #0D0518;
+            color: #E0E0E0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        #cosmicWarp {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .section-separator {
+            border-bottom: 2px solid #3A1E6A;
+            box-shadow: 0 5px 15px rgba(58, 30, 106, 0.5);
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(8px);
+            background-color: rgba(13, 5, 24, 0.8);
+            z-index: 50;
+        }
+
+        .scroll-down-arrow {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .decode-button-pulse {
+            animation: pulse-glow 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.5),
+                            0 0 30px rgba(58, 30, 106, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 215, 0, 0.8),
+                            0 0 40px rgba(58, 30, 106, 0.9);
+            }
+        }
+
+        .cosmic-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px; 
+            background-color: #3A1E6A;
+            color: #FFD700;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3),
+                        0 0 20px rgba(58, 30, 106, 0.5);
+            border: 2px solid #FFD700;
+        }
+
+        .cosmic-button:hover {
+            transform: scale(1.1);
+            background-color: #FFD700;
+            color: #0D0518;
+            box-shadow: 0 0 15px #FFD700,
+                        0 0 30px #3A1E6A;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+    <canvas id="cosmicWarp"></canvas>
+
+    <nav class="sticky top-0 w-full sticky-nav border-b border-cosmic-purple/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="https://www.instagram.com/theinvenitycosmic/" target="_blank"
+                   class="text-gold-accent font-title text-xl font-bold tracking-widest">
+                    INVENITY COSMIC
+                </a>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#myth-intro" class="text-white/80 hover:text-gold-accent">Mythos</a>
+                        <a href="#lore-panels" class="text-white/80 hover:text-gold-accent">Characters</a>
+                        <a href="#connections" class="text-white/80 hover:text-gold-accent">Connections</a>
+                        <a href="#flipbook" class="px-3 py-2 text-sm font-bold bg-cosmic-purple
+                        hover:bg-gold-accent hover:text-obsidian text-gold-accent transition">
+                            DECODE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center py-24 text-center section-separator">
+
+        <h1 class="font-title text-5xl sm:text-7xl lg:text-8xl text-gold-accent leading-tight shadow-cosmic-glow">
+            Somewhere Within: The Invenity Cosmic
+        </h1>
+
+        <p class="text-xl sm:text-2xl text-cosmic-purple font-semibold tracking-wider uppercase mt-4">
+            The Path of Puzzle MD & Baba MD Begins Here
+        </p>
+
+        <p class="text-lg text-white/70 max-w-2xl mx-auto mt-8 italic">
+            A mythical journey through inner dimensions, identity, and ancestral wisdom.
+        </p>
+
+        <div class="relative w-72 h-96 mx-auto mt-16 shadow-cosmic-glow rounded-xl border-2 border-gold-accent overflow-hidden">
+            <img src="https://placehold.co/288x384/3A1E6A/FFD700?text=Baba+MD+Cosmic+Guide"
+                 class="w-full h-full object-cover">
+        </div>
+
+        <a href="#myth-intro" class="absolute bottom-10 text-gold-accent hover:text-white">
+            <svg class="w-8 h-8 scroll-down-arrow" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 9l-7 7-7-7" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- MYTH INTRO -->
+    <section id="myth-intro" class="py-20 px-4 bg-cosmic-purple/20 section-separator">
+        <div class="max-w-4xl mx-auto text-center p-8 bg-obsidian/70 rounded-2xl shadow-cosmic-glow">
+            <h2 class="font-title text-3xl text-gold-accent mb-6">INITIATING MYTHOS</h2>
+
+            <p class="text-lg">
+                Behind every seeker is a teacher made of memory, spirit, and timeless roads.
+                Somewhere Within tells the story of Puzzle MD, a young mind wrestling with
+                worlds seen and unseen — and Baba MD, a cosmic guide woven from ancient wisdom.
+            </p>
+
+            <span class="mt-4 block text-gold-accent font-semibold uppercase">
+                This is the beginning of their journey.
+            </span>
+        </div>
+    </section>
+
+    <!-- LORE PANELS -->
+    <section id="lore-panels" class="py-20 px-4 bg-obsidian/70 section-separator">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-title text-3xl text-center text-gold-accent mb-12">THE DECODERS</h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+
+                <div class="p-8 rounded-xl border-4 border-cosmic-purple shadow-cosmic-glow bg-obsidian/50">
+                    <h3 class="font-title text-4xl text-gold-accent mb-4">BABA MD (V)</h3>
+                    <ul class="text-white/90 text-lg space-y-2 list-disc list-inside">
+                        <li>Ancient guide of memory and myth</li>
+                        <li>Keeper of the Inner Realms</li>
+                        <li>Embodiment of ancestral wisdom</li>
+                        <li>Linked to cosmic memory and solar intuition</li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-xl border-4 border-cosmic-purple shadow-cosmic-glow bg-obsidian/50">
+                    <h3 class="font-title text-4xl text-gold-accent mb-4">PUZZLE MD</h3>
+                    <ul class="text-white/90 text-lg space-y-2 list-disc list-inside">
+                        <li>Young seeker of identity and truth</li>
+                        <li>Learns through glyphs, patterns, and ancestral signs</li>
+                        <li>Memory Decoder — unlocking hidden meanings</li>
+                        <li>Embarks on the path of transformation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONNECTIONS -->
+    <section id="connections" class="py-20 px-4 bg-cosmic-purple/30 section-separator">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-title text-3xl text-center text-gold-accent mb-12">CONNECT TO THE UNIVERSE</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <a href="https://venomous2000.bandcamp.com/album/the-heru-mixtape-please-listen-to-my-demo-n"
+                   class="block p-6 bg-obsidian/60 border border-cosmic-purple rounded-lg shadow-inner-obsidian">
+                    <h3 class="font-title text-2xl text-white mb-3">The HERU Mixtape</h3>
+                    <p class="text-white/80 text-sm">
+                        Each chapter of the Cosmic tale aligns with the HERU Mixtape,
+                        creating a multi-sensory story experience.
+                    </p>
+                </a>
+
+                <a href="https://youtube.com/playlist?list=PLP1OLphENW7McjtgkbV4mJCG6S5IyoKhf"
+                   class="block p-6 bg-obsidian/60 border border-cosmic-purple rounded-lg shadow-inner-obsidian">
+                    <h3 class="font-title text-2xl text-white mb-3">The Docu-Series</h3>
+                    <p class="text-white/80 text-sm">
+                        Following the Path to My Self reveals the real journey,
+                        culture, and spiritual discovery behind the myth.
+                    </p>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=XFRntvHI6oU"
+                   class="block p-6 bg-obsidian/60 border border-cosmic-purple rounded-lg shadow-inner-obsidian">
+                    <h3 class="font-title text-2xl text-white mb-3">GVI × V2G</h3>
+                    <p class="text-white/80 text-sm">
+                        Where story meets service — linking cosmic identity with
+                        real-world education and global uplift.
+                    </p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBSCRIBE CTA -->
+    <section id="subscribe-cta" class="py-16 px-4 bg-cosmic-purple/40 section-separator">
+        <div class="max-w-xl mx-auto text-center p-8 rounded-xl bg-obsidian/80 border-4 border-gold-accent/50 shadow-cosmic-glow">
+
+            <h2 class="font-title text-3xl text-gold-accent mb-6">DECODE ANCESTRAL MESSAGES</h2>
+
+            <p class="text-white/80 text-lg mb-8">
+                Enter your frequency to receive glyphs, updates, and guidance
+                for future journeys through The Invenity Cosmic.
+            </p>
+
+            <a href="https://mailchi.mp/fec11c0c83f8/new-subscribers"
+               class="inline-block w-full py-4 font-bold text-xl rounded-lg uppercase tracking-wider
+                      bg-cosmic-purple text-gold-accent border-2 border-gold-accent shadow-cosmic-glow">
+                SUBSCRIBE & RECEIVE GLYPH
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FLIPBOOK -->
+    <section id="flipbook" class="py-24 px-4 bg-obsidian/90 text-center section-separator">
+
+        <h2 class="font-title text-4xl text-gold-accent mb-6">
+            Begin Your Journey
+        </h2>
+
+        <p class="text-xl text-cosmic-purple font-semibold mb-8">
+            Click below to open the digital flipbook of Chapter One:
+            <br><span class="italic">“The Singularity Event”</span>
+        </p>
+
+        <a href="https://v2gmultimedia.aflip.in/THEINVENITYCOSMIC-TheSingularityEvent"
+           class="inline-block px-16 py-5 text-2xl font-black rounded-full uppercase tracking-widest
+                  bg-gold-accent text-obsidian shadow-cosmic-glow decode-button-pulse">
+            DECODE CHAPTER ONE
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-cosmic-purple py-8 text-center text-white/80">
+
+        <p class="font-title text-gold-accent mb-4">
+            V2G MULTIMEDIA • THE INVENITY COSMIC • GVI
+        </p>
+
+        <div class="flex justify-center space-x-6 mt-8">
+
+            <a href="#" class="cosmic-button">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="6"/>
+                </svg>
+            </a>
+
+            <a href="#" class="cosmic-button">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor">
+                    <rect x="4" y="4" width="16" height="16"/>
+                </svg>
+            </a>
+
+            <a href="#" class="cosmic-button">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor">
+                    <polygon points="12,2 22,8 12,14 2,8"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <p class="mt-8 text-xs
